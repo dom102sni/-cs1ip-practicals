@@ -19,7 +19,7 @@ public class CW2 {
         sortComparison(new String[]{"unsorted10.txt", "unsorted1000.txt", "unsorted10000.txt"});
     }
 
-    // ---------- 1. cardCompare ----------
+    //- 1. cardCompare 
     // Suit is compared first (H < C < D < S), then rank (1 < 2 < ... < 13).
     static int cardCompare(String card1, String card2) {
         String suitOrder = "HCDS";
@@ -45,7 +45,7 @@ public class CW2 {
         return 0;
     }
 
-    // ---------- 2. binarySearch ----------
+    // 2. binarySearch 
     static int binarySearch(String filename, String card) throws IOException {
         ArrayList<String> cards = readCards(filename);
 
@@ -67,7 +67,7 @@ public class CW2 {
         return -1;
     }
 
-    // ---------- 3. bubbleSort ----------
+    //- 3. bubbleSort 
     static ArrayList<String> bubbleSort(String filename) throws IOException {
         ArrayList<String> cards = readCards(filename);
         int n = cards.size();
@@ -85,7 +85,7 @@ public class CW2 {
         return cards;
     }
 
-    // ---------- 4. mergeSort ----------
+    // 4. mergeSort 
     static ArrayList<String> mergeSort(String filename) throws IOException {
         return mergeSortList(readCards(filename));
     }
@@ -119,7 +119,7 @@ public class CW2 {
             }
         }
 
-        // One list is used up; copy whatever is left of the other
+        // One list is used up copy whatever is left of the other
         while (i < left.size()) {
             result.add(left.get(i));
             i++;
@@ -131,11 +131,8 @@ public class CW2 {
         return result;
     }
 
-    // ---------- 5. sortComparison ----------
-    // Writes sortComparison.csv in the format shown in the brief:
-    // , 10, 1000, 10000
-    // bubbleSort, 0, 61, 2034
-    // mergeSort, 0, 1, 39
+    //  5. sortComparison 
+    
     static void sortComparison(String[] filenames) throws IOException {
         String sizeRow = "";
         String bubbleRow = "bubbleSort";
@@ -164,7 +161,7 @@ public class CW2 {
         }
     }
 
-    // ---------- Helper: read one card per line ----------
+   // read from file 
     static ArrayList<String> readCards(String filename) throws IOException {
         ArrayList<String> cards = new ArrayList<>();
 
